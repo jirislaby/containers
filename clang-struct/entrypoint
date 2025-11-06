@@ -11,7 +11,7 @@ function build()
 	export KBUILD_BUILD_TIMESTAMP="$(git show -s --format=%cD)"
 	export KBUILD_BUILD_USER=geeko
 	export KBUILD_BUILD_HOST=buildhost
-	make O=../cl CC='clang' -j160 compile_commands.json
+	make O=../cl LLVM=1 -j160 compile_commands.json
 }
 
 function run()

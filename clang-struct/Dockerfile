@@ -12,6 +12,7 @@ RUN zypper --no-refresh --non-interactive install \
   clang \
   clang-devel \
   cmake \
+  cxxopts-devel \
   diff \
   findutils \
   flex \
@@ -19,6 +20,7 @@ RUN zypper --no-refresh --non-interactive install \
   gcc-c++ \
   git-core \
   libelf-devel \
+  lld \
   llvm-devel \
   make \
   ncurses-devel \
@@ -32,6 +34,7 @@ RUN zypper --no-refresh --non-interactive install \
   'perl(JSON::XS)' \
   'perl(Parallel::ForkManager)' \
   slaby-scripts \
+  slhelpers-devel \
   sqlite3 \
   sqlite3-devel \
   vim \
