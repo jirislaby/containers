@@ -17,7 +17,7 @@ function build()
 function run()
 {
 	cd /src/cl
-	time nice run_commands.pl -b ../linux-cl/ "$@"
+	time nice run_commands.pl -b /src/linux-cl/ "$@"
 }
 
 case "$CMD" in

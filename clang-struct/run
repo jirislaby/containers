@@ -1,13 +1,22 @@
 #!/bin/bash
 
+set -e
+
 echo Running with:
-git -C /dev/shm/jslaby/linux-cl show @:Makefile | head -4 | tail -3
+make -sC /dev/shm/jslaby/linux-cl kernelversion
 echo
 echo -n "OK? "
 read
+
+declare -a docker_args=()
+
+if [ "$1" = '-d' ]; then
+	docker_args+=( "$1" )
+	shift
+fi
 
 if [ "$#" -eq 0 ]; then
 	set -- all --silent
 fi
 
-exec docker-compose run clang-struct "$@"
+exec docker-compose run "${docker_args[@]}" clang-struct "$@"

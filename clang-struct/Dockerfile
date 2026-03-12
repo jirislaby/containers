@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 FROM opensuse/tumbleweed
-RUN zypper ar -f obs://home:jirislaby/ my_home
+RUN zypper ar -f obs://home:jirislaby:nonSCM/ my_home
 RUN zypper --non-interactive --gpg-auto-import-keys refresh
 RUN zypper --no-refresh --non-interactive install \
   awk \
@@ -33,10 +33,10 @@ RUN zypper --no-refresh --non-interactive install \
   'perl(JSON)' \
   'perl(JSON::XS)' \
   'perl(Parallel::ForkManager)' \
+  'pkgconfig(slhelpers++)' \
+  'pkgconfig(slsqlite++)' \
   slaby-scripts \
-  slhelpers-devel \
   sqlite3 \
-  sqlite3-devel \
   vim \
   vim-data
 
@@ -48,7 +48,7 @@ RUN echo ". /usr/share/slaby-scripts/bashrc" >> /etc/bash.bashrc.local
 RUN ln -s "/usr/share/slaby-scripts/bash_profile" /etc/profile.d/slaby.sh
 COPY entrypoint /usr/bin/
 
-RUN useradd -u 10043 jslaby
+RUN useradd -u 16642 jslaby
 RUN mkdir /home/jslaby_loc
 RUN chown jslaby /home/jslaby_loc
 USER jslaby
@@ -57,6 +57,7 @@ RUN echo ".read /usr/share/slaby-scripts/sqliterc" > /home/jslaby/.sqliterc
 
 WORKDIR /home/jslaby_loc
 COPY timestamp .
+# -b tempTables
 RUN git clone https://github.com/jirislaby/clang-struct
 RUN mkdir clang-struct/build/
 WORKDIR clang-struct/build/
