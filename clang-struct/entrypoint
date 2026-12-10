@@ -5,12 +5,26 @@ set -xe
 CMD="$1"
 shift
 
-function build()
+function kbuild_env()
 {
-	cd /src/linux-cl
-	export KBUILD_BUILD_TIMESTAMP="$(git show -s --format=%cD)"
+	export KBUILD_BUILD_TIMESTAMP="$(git -C /src/linux-cl show -s --format=%cD)"
 	export KBUILD_BUILD_USER=geeko
 	export KBUILD_BUILD_HOST=buildhost
+}
+
+# build and index the kernel in one pass (the plugin runs along with the build)
+function index()
+{
+	kbuild_env
+	cd /src/cl
+	time nice run_commands.pl --make -b /src/linux-cl/ "$@" -- LLVM=1 -j160
+}
+
+# the two-pass alternative: build (with ccache), then index compile_commands.json
+function build()
+{
+	kbuild_env
+	cd /src/linux-cl
 	nice make O=../cl LLVM=1 -j160 compile_commands.json
 }
 
@@ -21,8 +35,13 @@ function run()
 }
 
 case "$CMD" in
-	all) build && run "$@" ;;
+	all|index) index "$@" ;;
+	build_and_run) build && run "$@" ;;
 	build) build ;;
 	run) run "$@" ;;
 	shell) exec /bin/bash ;;
+	*)
+		echo "unknown command '$CMD' (all|index|build_and_run|build|run|shell)" >&2
+		exit 1
+		;;
 esac
