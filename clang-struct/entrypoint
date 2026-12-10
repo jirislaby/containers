@@ -13,12 +13,14 @@ function kbuild_env()
 }
 
 # build and index the kernel in one pass (the plugin runs along with the build)
+# compile_commands.json is generated too, so that 'run' can re-index later
+# without rebuilding
 function index()
 {
 	kbuild_env
 	cd /src/cl
 	time nice run_commands --make -b /src/linux-cl/ "$@" -- \
-		-C /src/linux-cl O=/src/cl LLVM=1 -j160
+		-C /src/linux-cl O=/src/cl LLVM=1 -j160 all compile_commands.json
 }
 
 # the two-pass alternative: build (with ccache), then index compile_commands.json
