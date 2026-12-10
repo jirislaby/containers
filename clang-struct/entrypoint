@@ -17,7 +17,7 @@ function index()
 {
 	kbuild_env
 	cd /src/cl
-	time nice run_commands.pl --make -b /src/linux-cl/ "$@" -- LLVM=1 -j160
+	time nice run_commands --make -b /src/linux-cl/ "$@" -- LLVM=1 -j160
 }
 
 # the two-pass alternative: build (with ccache), then index compile_commands.json
@@ -31,7 +31,7 @@ function build()
 function run()
 {
 	cd /src/cl
-	time nice run_commands.pl -b /src/linux-cl/ "$@"
+	time nice run_commands -b /src/linux-cl/ "$@"
 }
 
 case "$CMD" in

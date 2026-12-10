@@ -26,13 +26,9 @@ RUN zypper --no-refresh --non-interactive install \
   ncurses-devel \
   ninja \
   openssl-devel \
+  python3 \
   'perl(DBD::SQLite)' \
   'perl(DBI)' \
-  'perl(Error)' \
-  'perl(Git)' \
-  'perl(JSON)' \
-  'perl(JSON::XS)' \
-  'perl(Parallel::ForkManager)' \
   'pkgconfig(slhelpers++)' \
   'pkgconfig(slsqlite++)' \
   slaby-scripts \
