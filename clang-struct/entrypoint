@@ -17,7 +17,8 @@ function index()
 {
 	kbuild_env
 	cd /src/cl
-	time nice run_commands --make -b /src/linux-cl/ "$@" -- LLVM=1 -j160
+	time nice run_commands --make -b /src/linux-cl/ "$@" -- \
+		-C /src/linux-cl O=/src/cl LLVM=1 -j160
 }
 
 # the two-pass alternative: build (with ccache), then index compile_commands.json
