@@ -27,8 +27,6 @@ RUN zypper --no-refresh --non-interactive install \
   ninja \
   openssl-devel \
   python3 \
-  'perl(DBD::SQLite)' \
-  'perl(DBI)' \
   'pkgconfig(slhelpers++)' \
   'pkgconfig(slsqlite++)' \
   slaby-scripts \
